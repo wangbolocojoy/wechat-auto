@@ -1,0 +1,23 @@
+name: 批量创建微信草稿
+
+on:
+  workflow_dispatch:  # 手动触发
+
+jobs:
+  create-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: pip install requests
+
+      - name: 创建微信草稿
+        env:
+          WECHAT_APPID: ${{ secrets.WECHAT_APPID }}
+          WECHAT_APPSECRET: ${{ secrets.WECHAT_APPSECRET }}
+        run: python3 create_drafts.py

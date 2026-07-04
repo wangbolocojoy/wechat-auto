@@ -1,0 +1,24 @@
+name: 公众号自动发文
+
+on:
+  schedule:
+    - cron: '30 0 * * *'  # 北京时间 8:30 = UTC 0:30
+  workflow_dispatch:       # 也能手动触发
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 装依赖
+        run: pip install requests
+      - name: 生成并发布文章
+        env:
+          WECHAT_APPID: ${{ secrets.WECHAT_APPID }}
+          WECHAT_APPSECRET: ${{ secrets.WECHAT_APPSECRET }}
+          AI_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AI_MODEL: deepseek-chat
+        run: python3 wechat_publisher.py

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+config.json
+publish.log
+publish_history.json
+output_*.html
+articles_for_draft.json
